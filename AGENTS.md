@@ -52,3 +52,9 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Site architecture
+- Keep the shared site header and footer in the root route around Outlet, with editorial modules under components/site; this keeps all public pages consistent.
+- Store browser-safe editorial content and asset references in lib/studio.ts, and contact validation in lib/contact.ts; presentation and validation stay reusable without a backend.
+- Keep conceptual project details under the projetos layout with an index leaf; each shareable content leaf defines its own head metadata.
+- The contact form validates locally without network submission or persistence; only add delivery when explicitly requested and official channels are supplied.
