@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as EstudoMarcaRouteImport } from './routes/estudo-marca'
 import { Route as ProjetosRouteImport } from './routes/projetos'
 import { Route as ServicosRouteImport } from './routes/servicos'
 import { Route as SobreRouteImport } from './routes/sobre'
@@ -25,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const ContatoRoute = ContatoRouteImport.update({
   id: '/contato',
   path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EstudoMarcaRoute = EstudoMarcaRouteImport.update({
+  id: '/estudo-marca',
+  path: '/estudo-marca',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjetosRoute = ProjetosRouteImport.update({
@@ -56,6 +62,7 @@ const ProjetosSlugRoute = ProjetosSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/estudo-marca': typeof EstudoMarcaRoute
   '/projetos': typeof ProjetosRouteWithChildren
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/estudo-marca': typeof EstudoMarcaRoute
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
   '/projetos/$slug': typeof ProjetosSlugRoute
@@ -74,6 +82,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/estudo-marca': typeof EstudoMarcaRoute
   '/projetos': typeof ProjetosRouteWithChildren
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
@@ -85,6 +94,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/contato'
+    | '/estudo-marca'
     | '/projetos'
     | '/servicos'
     | '/sobre'
@@ -92,11 +102,18 @@ export interface FileRouteTypes {
     | '/projetos/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/contato' | '/servicos' | '/sobre' | '/projetos/$slug' | '/projetos'
+    | '/'
+    | '/contato'
+    | '/estudo-marca'
+    | '/servicos'
+    | '/sobre'
+    | '/projetos/$slug'
+    | '/projetos'
   id:
     | '__root__'
     | '/'
     | '/contato'
+    | '/estudo-marca'
     | '/projetos'
     | '/servicos'
     | '/sobre'
@@ -107,6 +124,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContatoRoute: typeof ContatoRoute
+  EstudoMarcaRoute: typeof EstudoMarcaRoute
   ProjetosRoute: typeof ProjetosRouteWithChildren
   ServicosRoute: typeof ServicosRoute
   SobreRoute: typeof SobreRoute
@@ -126,6 +144,13 @@ declare module '@tanstack/react-router' {
       path: '/contato'
       fullPath: '/contato'
       preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/estudo-marca': {
+      id: '/estudo-marca'
+      path: '/estudo-marca'
+      fullPath: '/estudo-marca'
+      preLoaderRoute: typeof EstudoMarcaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projetos': {
@@ -183,6 +208,7 @@ const ProjetosRouteWithChildren = ProjetosRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContatoRoute: ContatoRoute,
+  EstudoMarcaRoute: EstudoMarcaRoute,
   ProjetosRoute: ProjetosRouteWithChildren,
   ServicosRoute: ServicosRoute,
   SobreRoute: SobreRoute,

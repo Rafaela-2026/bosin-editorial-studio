@@ -1,8 +1,8 @@
-import living from "@/assets/living.webp.asset.json";
-import dining from "@/assets/dining.webp.asset.json";
-import bedroom from "@/assets/bedroom.webp.asset.json";
+import living from "@/assets/living.webp";
+import dining from "@/assets/dining.webp";
+import bedroom from "@/assets/bedroom.webp";
 
-export const images = { living: living.url, dining: dining.url, bedroom: bedroom.url };
+export const images = { living, dining, bedroom };
 export const projects = [
   {
     slug: "estar-natural",
