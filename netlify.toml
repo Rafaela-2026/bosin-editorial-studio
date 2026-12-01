@@ -1,0 +1,6 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Não adicione o redirect /* -> /index.html aqui, 
+# pois o Nitro criará as Netlify Functions automaticamente para o SSR.
